@@ -47,7 +47,7 @@
 { // 3.- Establecer el directorio de trabajo
   
   { // 3.1.- Carpeta raíz
-    global root "... Colocar la ruta ..."
+    global root "... colocar la ruta de trabajo ..."
     cd "$root"
   }
 
@@ -117,9 +117,9 @@
 
     help log 
 
-    log using "${logs}/demo_1.log", replace
+    log using "${logs}/case_1.log", replace
       ... 
-    log close "${logs}/demo_1.log"
+    log close "${logs}/case_1.log"
     capture log close 
   }
 }
