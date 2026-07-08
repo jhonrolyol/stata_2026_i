@@ -104,9 +104,9 @@
 		summarize 
 		list country region popgrowth lexp gnppc in 1/10
 		tabulate region
-    summarize lexp gnppc popgrowth
-    scatter lexp gnppc
-    graph export "${figures}/scatter_lifeexp_gnppc.png", as(png) replace
+        summarize lexp gnppc popgrowth
+        scatter lexp gnppc
+        graph export "${figures}/scatter_lifeexp_gnppc.png", as(png) replace
 	}
 }
 
@@ -120,16 +120,16 @@
 		export delimited "${raw}/auto_csv1.csv", replace 
 		export delimited using "${raw}/auto_csv2.csv", replace delimiter("|")
 		export delimited using "${raw}/auto_txt1.txt", delimiter(tab) replace
-    export delimited using "${raw}/auto_txt2.txt", delimiter("|") replace
+        export delimited using "${raw}/auto_txt2.txt", delimiter("|") replace
 		save "${raw}/auto.dta", replace 
 	}
 
 	{ // 5.2.- Importar archivos
 
 		import excel "${raw}/auto_excel.xlsx", firstrow clear 
-    import delimited using "${raw}/auto_csv1.csv", clear
-    import delimited using "${raw}/auto_txt1.txt", delimiter(tab) clear
-    use "${raw}/auto.dta", clear 
+        import delimited using "${raw}/auto_csv1.csv", clear
+        import delimited using "${raw}/auto_txt1.txt", delimiter(tab) clear
+        use "${raw}/auto.dta", clear 
 	}
 
 	{ // 5.3.- Manejo de "tostring" pasa de numérica -> texto
@@ -137,174 +137,174 @@
 		describe
 		codebook make price foreign
 		tostring price, generate(precio_texto) format(%12.0f)
-    describe price precio_texto
-    list make price precio_texto in 1/5
+        describe price precio_texto
+        list make price precio_texto in 1/5
 	}
 
 	{ // 5.4.- Manejo de "destring" pasa de texto -> numérica
 
 		destring precio_texto, generate(precio_num)
-    describe price precio_texto precio_num
-    list make price precio_texto precio_num in 1/5
-    browse price precio_texto precio_num 
+        describe price precio_texto precio_num
+        list make price precio_texto precio_num in 1/5
+        browse price precio_texto precio_num 
 	}
 
 	{ // 5.5.- Manejo de "decode" pasa de numérica etiquetada -> texto
     
-    decode foreign, generate(origen_texto)
-    describe foreign origen_texto
-    browse foreign origen_texto
-    tabulate foreign
-    ssc install fre 
-    fre foreign
-    tabulate origen_texto
-    fre origen_texto
-    list make foreign origen_texto in 1/5
-    browse make foreign origen_texto
+        decode foreign, generate(origen_texto)
+        describe foreign origen_texto
+        browse foreign origen_texto
+        tabulate foreign
+        ssc install fre 
+        fre foreign
+        tabulate origen_texto
+        fre origen_texto
+        list make foreign origen_texto in 1/5
+        browse make foreign origen_texto
 	}
 
 	{ // 5.6.- Manejo de "encode" pasa de texto -> numérica etiquetada
     
-    encode origen_texto, generate(origen_num)
-    tabulate origen_texto
-    fre origen_texto
-    tabulate origen_num
-    fre origen_num
-    describe origen_texto origen_nu
-    tabulate foreign
+        encode origen_texto, generate(origen_num)
+        tabulate origen_texto
+        fre origen_texto
+        tabulate origen_num
+        fre origen_num
+        describe origen_texto origen_nu
+        tabulate foreign
 	}
 
-  { // 5.7.- Etiquetas y valores de las variables
+   { // 5.7.- Etiquetas y valores de las variables
 
-    describe
-    label variable make   "Marca y modelo del automóvil"
-    label variable price  "Precio del automóvil en dólares"
-    label variable mpg    "Millas por galón"
-    label variable weight  "Peso del automóvil"
-    label variable foreign "Origen del automóvil"
+	    describe
+        label variable make   "Marca y modelo del automóvil"
+        label variable price  "Precio del automóvil en dólares"
+        label variable mpg    "Millas por galón"
+        label variable weight  "Peso del automóvil"
+        label variable foreign "Origen del automóvil"
 
-    tabulate foreign
-    label list 
-    generate origen = foreign //creamos una variable para editarla y crearle una etiqueta
-    label define lab_origen 0 "Nacional" 1 "Extranjero", replace 
-    label values origen lab_origen
-    label variable origen "Origen del vehiculo | 0: Nacional, 1: Extranjero"
-    tabulate origen
-    tabulate foreign origen
-  }
+        tabulate foreign
+        label list 
+        generate origen = foreign //creamos una variable para editarla y crearle una etiqueta
+        label define lab_origen 0 "Nacional" 1 "Extranjero", replace 
+        label values origen lab_origen
+        label variable origen "Origen del vehiculo | 0: Nacional, 1: Extranjero"
+        tabulate origen
+        tabulate foreign origen
+   }
 
-  { // 5.8.- Rename, label y format
+   { // 5.8.- Rename, label y format
 
-    rename *, upper // Pasar a mayuscula las variables
-    rename *, lower // Pasar a minuscula las variables
-    rename price precio 
-    rename mpg rendimiento
-    rename weight peso
-    label variable precio      "Precio del automóvil en dólares"
-    label variable rendimiento "Rendimiento: millas por galón"
-    label variable peso        "Peso del automóvil"
-    format precio %12.2fc // con 2 decimales
-    format precio %12.0fc // con separador de miles
-    format precio %12.0f // no hay separador de miles
-    format rendimiento %9.1f
-    format peso %9.0fc
-  }
+        rename *, upper // Pasar a mayuscula las variables
+        rename *, lower // Pasar a minuscula las variables
+        rename price precio 
+        rename mpg rendimiento
+        rename weight peso
+        label variable precio      "Precio del automóvil en dólares"
+        label variable rendimiento "Rendimiento: millas por galón"
+        label variable peso        "Peso del automóvil"
+        format precio %12.2fc // con 2 decimales
+        format precio %12.0fc // con separador de miles
+        format precio %12.0f // no hay separador de miles
+        format rendimiento %9.1f
+        format peso %9.0fc
+   }
 
-  { // 5.9.- Ordenar variables, observaciones y filtrar datos
+   { // 5.9.- Ordenar variables, observaciones y filtrar datos
 
-    order make peso origen
-    order _all, alphabetic //por orden alfabetico
-    sort precio // De menor a mayor precio
-    list make precio in 1/10 
-    gsort -precio // De mayor a menor precio
-    list make precio in 1/10
-    sort origen precio // Ordenar por origen y precio
-    list make origen precio in 1/15
-    sort make // Ordenar por orden alfabetico
-    list make precio 
-    list make precio if (precio > 10000) // Listar autos caros
-    list make precio origen if (origen == 1) // Listar autos extranjeros
-    list make precio origen if (origen == 0 & precio < 5000) // Listar autos nacionales con precio menor a 5000
-  }
+        order make peso origen
+        order _all, alphabetic //por orden alfabetico
+        sort precio // De menor a mayor precio
+        list make precio in 1/10 
+        gsort -precio // De mayor a menor precio
+        list make precio in 1/10
+        sort origen precio // Ordenar por origen y precio
+        list make origen precio in 1/15
+        sort make // Ordenar por orden alfabetico
+        list make precio 
+        list make precio if (precio > 10000) // Listar autos caros
+        list make precio origen if (origen == 1) // Listar autos extranjeros
+        list make precio origen if (origen == 0 & precio < 5000) // Listar autos nacionales con precio menor a 5000
+   }
 
-  { // 5.10.- Generate y replace
+   { // 5.10.- Generate y replace
 
-    generate precio_miles = precio/1000 // Crear nueva variable: precio en miles de dólares
-    label variable precio_miles "Precio en miles de dólares"
-    list make precio precio_miles in 1/10
+        generate precio_miles = precio/1000 // Crear nueva variable: precio en miles de dólares
+        label variable precio_miles "Precio en miles de dólares"
+        list make precio precio_miles in 1/10
 
-    generate auto_caro = . // Crear variable categórica (binaria): auto caro
-    replace auto_caro = 1 if (precio >= 8000)
-    replace auto_caro = 0 if (precio  < 8000)
-    label define lab_auto_caro 0 "No caro" 1 "Caro", replace
-    label values auto_caro lab_auto_caro
-    label variable auto_caro "Clasificación del automóvil según precio"
-    tabulate auto_caro
+        generate auto_caro = . // Crear variable categórica (binaria): auto caro
+        replace auto_caro = 1 if (precio >= 8000)
+        replace auto_caro = 0 if (precio  < 8000)
+        label define lab_auto_caro 0 "No caro" 1 "Caro", replace
+        label values auto_caro lab_auto_caro
+        label variable auto_caro "Clasificación del automóvil según precio"
+        tabulate auto_caro
 
-    list make auto_caro if (auto_caro == 0)
-    list make auto_caro precio if (auto_caro == 1)
+        list make auto_caro if (auto_caro == 0)
+        list make auto_caro precio if (auto_caro == 1)
 
-    generate alto_rendimiento = . // Crear variable de rendimiento alto con etiquetas
-    replace alto_rendimiento = 1 if (rendimiento >= 25)
-    replace alto_rendimiento = 0 if (rendimiento  < 25)
-    label define lab_alto_rendimiento 0 "Bajo o medio" 1 "Alto", replace
-    label values alto_rendimiento lab_alto_rendimiento
-    label variable alto_rendimiento "Tipo de rendimiento del vehículo"
-    tabulate alto_rendimiento
+        generate alto_rendimiento = . // Crear variable de rendimiento alto con etiquetas
+        replace alto_rendimiento = 1 if (rendimiento >= 25)
+        replace alto_rendimiento = 0 if (rendimiento  < 25)
+        label define lab_alto_rendimiento 0 "Bajo o medio" 1 "Alto", replace
+        label values alto_rendimiento lab_alto_rendimiento
+        label variable alto_rendimiento "Tipo de rendimiento del vehículo"
+        tabulate alto_rendimiento
 
-    list make auto_caro if (alto_rendimiento == 0)
-    list make auto_caro if (alto_rendimiento == 1)  
-  }
+        list make auto_caro if (alto_rendimiento == 0)
+        list make auto_caro if (alto_rendimiento == 1)  
+   }
 
-  { // 5.11.- Uso del recode y missing values
+   { // 5.11.- Uso del recode y missing values
 
-    fre rendimiento
-    recode rendimiento (min/17 = 1 "Bajo")(18/24 = 2 "Medio") (25/max = 3 "Alto"), generate(rend_cat)
-    label variable rend_cat "Categoría de rendimiento"
-    tabulate rend_cat
+        fre rendimiento
+        recode rendimiento (min/17 = 1 "Bajo")(18/24 = 2 "Medio") (25/max = 3 "Alto"), generate(rend_cat)
+        label variable rend_cat "Categoría de rendimiento"
+        tabulate rend_cat
 
-    list make precio auto_caro rend_cat if (rend_cat == 1)
+        list make precio auto_caro rend_cat if (rend_cat == 1)
 
-    fre precio 
-    recode precio (min/4999 = 1 "Menos de 5 mil") (5000/9999 = 2 "Entre 5 mil y 10 mil") (10000/max = 3 "Más de 10 mil"), generate(precio_cat)
-    label variable precio_cat "Categoría de precio"
-    tabulate precio_cat
+        fre precio 
+        recode precio (min/4999 = 1 "Menos de 5 mil") (5000/9999 = 2 "Entre 5 mil y 10 mil") (10000/max = 3 "Más de 10 mil"), generate(precio_cat)
+        label variable precio_cat "Categoría de precio"
+        tabulate precio_cat
 
-    misstable summarize // Primero vemos si hay valores perdidos
-    mdesc // ssc install mdesc 
+        misstable summarize // Primero vemos si hay valores perdidos
+        mdesc // ssc install mdesc 
 
-    generate precio_con_missing = precio // Generemos algunos missing values 
-    replace precio_con_missing = . if (_n <= 5)
-    list make precio precio_con_missing in 1/10
-    misstable summarize precio_con_missing
+        generate precio_con_missing = precio // Generemos algunos missing values 
+        replace precio_con_missing = . if (_n <= 5)
+        list make precio precio_con_missing in 1/10
+        misstable summarize precio_con_missing
 
-    list make precio_con_missing if missing(precio_con_missing) // Identificar observaciones con missing
-    generate precio_imputado = precio_con_missing // Reemplazamos missing por un valor específico
-    summarize precio_con_missing
-    replace precio_imputado = r(mean) if missing(precio_imputado) // Esta imputación con la media es solo un ejemplo, en la vida real, el tratamiento de missing requiere justificación.
-    list make precio_con_missing precio_imputado in 1/10
-  }
+        list make precio_con_missing if missing(precio_con_missing) // Identificar observaciones con missing
+        generate precio_imputado = precio_con_missing // Reemplazamos missing por un valor específico
+        summarize precio_con_missing
+        replace precio_imputado = r(mean) if missing(precio_imputado) // Esta imputación con la media es solo un ejemplo, en la vida real, el tratamiento de missing requiere justificación.
+        list make precio_con_missing precio_imputado in 1/10
+   }
 
-  { // 5.12.- Uso del keep, drop, preserve, restore
+   { // 5.12.- Uso del keep, drop, preserve, restore
 
-    preserve 
-      keep make precio rendimiento peso origen auto_caro rend_cat precio_cat // Mantener solo algunas variables
-      describe
-      keep if (origen == 1) // Mantener solo autos extranjeros
-      list in 1/10
-    restore 
+	    preserve 
+            keep make precio rendimiento peso origen auto_caro rend_cat precio_cat // Mantener solo algunas variables
+            describe
+            keep if (origen == 1) // Mantener solo autos extranjeros
+            list in 1/10
+        restore 
 
-    preserve
-      drop precio_con_missing precio_imputado
-      describe
-      save "${clean}/auto_prueba_clase2.dta"
-    restore
+        preserve
+            drop precio_con_missing precio_imputado
+            describe
+            save "${clean}/auto_prueba_clase2.dta"
+        restore
 
-    use "${clean}/auto_prueba_clase2.dta", clear 
-    save "${clean}/auto_final.dta", replace // Guardar base limpia
-    export excel using "${tables}/auto_final.xlsx", firstrow(variables) replace
-    export delimited using "${tables}/auto_final.csv", replace
-  }
+        use "${clean}/auto_prueba_clase2.dta", clear 
+        save "${clean}/auto_final.dta", replace // Guardar base limpia
+        export excel using "${tables}/auto_final.xlsx", firstrow(variables) replace
+        export delimited using "${tables}/auto_final.csv", replace
+   }
 }
 
 
