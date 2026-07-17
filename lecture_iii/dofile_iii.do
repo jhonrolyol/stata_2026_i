@@ -15,9 +15,11 @@
     1.- Atajos de teclado
     2.- Limpieza del entorno de trabajo
     3.- Establecer el directorio de trabajo
-    4.- 
-    5.-
-    6.- 
+    4.- Exploración de los módulos de la enaho
+      4.1.- Exploración del archivo "base_enaho_2025.dta"
+      4.2.- Uso de loops "foreach" y "forvalues"
+      4.3.- Construcción de algunos indicadores económicos
+      4.4.- Automatización de resultados
                                      
                                      Jhon R. Ordoñez
                               (rolyordonezleon@gmail.com)
